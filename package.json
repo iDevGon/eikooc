@@ -1,0 +1,37 @@
+{
+  "name": "eikooc-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Monorepo for eikooc cookie libraries (core + framework adapters)",
+  "packageManager": "pnpm@9.0.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r build",
+    "clean": "pnpm -r clean",
+    "dev": "pnpm -r dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "coverage": "vitest --run --coverage",
+    "coverage:open": "open coverage/index.html",
+    "prepublishOnly": "pnpm -r build && pnpm test"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.1",
+    "@types/node": "^20.12.12",
+    "@types/react": "^18.2.79",
+    "@types/testing-library__react": "^10.2.0",
+    "@vitest/coverage-v8": "^2.1.9",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^24.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "svelte": "^4.2.18",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5",
+    "vue": "^3.5.12"
+  }
+}

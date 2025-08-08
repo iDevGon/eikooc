@@ -1,0 +1,35 @@
+{
+  "name": "@eikooc/vue",
+  "version": "0.1.0",
+  "description": "Vue composables for eikooc cookie library",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --dts --format cjs,esm --clean",
+    "clean": "rm -rf dist",
+    "dev": "tsup src/index.ts --dts --format cjs,esm --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm -w vitest run packages/vue",
+    "test:watch": "pnpm -w vitest packages/vue"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.0"
+  },
+  "dependencies": {
+    "@eikooc/core": "workspace:*"
+  }
+}
